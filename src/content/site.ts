@@ -6,8 +6,6 @@ const images = {
   inset: '/images/frozen.jpg',
   frozen: '/images/line.jpg',
   shrimp: '/images/shrimp.jpg',
-  cold: '/images/cold-room.jpg',
-  export: '/images/dock.jpg',
   whole: '/images/frozen.jpg',
 } as const
 
@@ -22,7 +20,6 @@ const english: SiteCopy = {
   nav: {
     home: 'Home',
     about: 'About Us',
-    facilities: 'Facilities',
     products: 'Our Products',
     contact: 'Contact Us',
     language: 'عربي',
@@ -133,8 +130,6 @@ const english: SiteCopy = {
   page: {
     aboutTitle: 'About Us',
     aboutIntro: 'A single plant for chilling, packing, and shipping seafood from Harbor Point.',
-    facilitiesTitle: 'Facilities',
-    facilitiesIntro: 'Cold rooms, a packing hall, and an export desk on the same free-zone yard.',
     productsTitle: 'Our Products',
     productsIntro: 'Frozen whole fish, mixed catch, and shell-on shrimp. Filter by type.',
     contactTitle: 'Contact Us',
@@ -181,29 +176,6 @@ const english: SiteCopy = {
       imageAlt: 'Bowl of shell-on shrimp',
     },
   ],
-  facilities: [
-    {
-      id: 'cold',
-      name: 'Cold rooms',
-      text: 'Pallet racking for finished cartons, with temperature checks recorded each shift.',
-      image: images.cold,
-      imageAlt: 'Warehouse aisle of stored cartons',
-    },
-    {
-      id: 'hall',
-      name: 'Packing hall',
-      text: 'Receiving, grading, and carton packing in one open hall next to the cold rooms.',
-      image: images.about,
-      imageAlt: 'Packing warehouse interior',
-    },
-    {
-      id: 'export',
-      name: 'Export desk',
-      text: 'Paperwork and booking for containers leaving the Harbor Point terminal.',
-      image: images.export,
-      imageAlt: 'Loaded container ship leaving port',
-    },
-  ],
 }
 
 const arabic: SiteCopy = {
@@ -217,7 +189,6 @@ const arabic: SiteCopy = {
   nav: {
     home: 'الرئيسية',
     about: 'من نحن',
-    facilities: 'المرافق',
     products: 'منتجاتنا',
     contact: 'اتصل بنا',
     language: 'English',
@@ -328,8 +299,6 @@ const arabic: SiteCopy = {
   page: {
     aboutTitle: 'من نحن',
     aboutIntro: 'مصنع واحد لتبريد الأسماك وتعبئتها وشحنها من هاربور بوينت.',
-    facilitiesTitle: 'المرافق',
-    facilitiesIntro: 'غرف تبريد وصالة تعبئة ومكتب تصدير في ساحة المنطقة الحرة نفسها.',
     productsTitle: 'منتجاتنا',
     productsIntro: 'أسماك كاملة مجمدة، صيد مختلط، وروبيان بقشره. صفِّ حسب النوع.',
     contactTitle: 'اتصل بنا',
@@ -374,29 +343,6 @@ const arabic: SiteCopy = {
       summary: 'روبيان بعدد متساوٍ، يُشطف ويُعبأ لطهي مباشر.',
       image: images.shrimp,
       imageAlt: 'وعاء من الروبيان بقشره',
-    },
-  ],
-  facilities: [
-    {
-      id: 'cold',
-      name: 'غرف التبريد',
-      text: 'أرفف للمنصات الجاهزة، مع تسجيل الحرارة في كل وردية.',
-      image: images.cold,
-      imageAlt: 'ممر مستودع لكراتين مخزنة',
-    },
-    {
-      id: 'hall',
-      name: 'صالة التعبئة',
-      text: 'الاستلام والفرز وتعبئة الكراتين في صالة واحدة بجانب غرف التبريد.',
-      image: images.about,
-      imageAlt: 'داخل مستودع التعبئة',
-    },
-    {
-      id: 'export',
-      name: 'مكتب التصدير',
-      text: 'الأوراق والحجز للحاويات المغادرة من رصيف هاربور بوينت.',
-      image: images.export,
-      imageAlt: 'سفينة حاويات محملة تغادر الميناء',
     },
   ],
 }

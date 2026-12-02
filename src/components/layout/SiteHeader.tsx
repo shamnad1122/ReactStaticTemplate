@@ -16,7 +16,6 @@ export function SiteHeader() {
   const links = [
     { to: '/', label: copy.nav.home, end: true },
     { to: '/about', label: copy.nav.about, end: false },
-    { to: '/facilities', label: copy.nav.facilities, end: false },
     { to: '/products', label: copy.nav.products, end: false },
     { to: '/contact', label: copy.nav.contact, end: false },
   ]

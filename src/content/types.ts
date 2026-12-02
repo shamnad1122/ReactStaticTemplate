@@ -4,7 +4,6 @@ export type ProductCategory = 'frozen' | 'shellfish'
 export interface NavCopy {
   home: string
   about: string
-  facilities: string
   products: string
   contact: string
   language: string
@@ -50,14 +49,6 @@ export interface ProductItem {
   imageAlt: string
 }
 
-export interface Facility {
-  id: string
-  name: string
-  text: string
-  image: string
-  imageAlt: string
-}
-
 export interface SiteCopy {
   dir: 'ltr' | 'rtl'
   brandKicker: string
@@ -89,8 +80,6 @@ export interface SiteCopy {
   page: {
     aboutTitle: string
     aboutIntro: string
-    facilitiesTitle: string
-    facilitiesIntro: string
     productsTitle: string
     productsIntro: string
     contactTitle: string
@@ -112,5 +101,4 @@ export interface SiteCopy {
     notFoundCta: string
   }
   products: ProductItem[]
-  facilities: Facility[]
 }
