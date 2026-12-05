@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { usePageTitle } from '@/app/usePageTitle.ts'
 import { useLocale } from '@/app/useLocale.ts'
 import { PageIntro } from '@/components/common/PageIntro.tsx'
@@ -25,7 +26,12 @@ const emptyValues: ContactValues = {
 
 export function ContactPage() {
   const { copy } = useLocale()
-  const [values, setValues] = useState<ContactValues>(emptyValues)
+  const [searchParams] = useSearchParams()
+  const prefilledProduct = searchParams.get('product')
+  const [values, setValues] = useState<ContactValues>(() => ({
+    ...emptyValues,
+    subject: prefilledProduct ? `Inquiry: ${prefilledProduct}` : '',
+  }))
   const [error, setError] = useState('')
   const [sent, setSent] = useState(false)
   usePageTitle(copy.page.contactTitle, copy.page.contactMetaDescription)
