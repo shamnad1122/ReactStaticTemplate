@@ -3,9 +3,13 @@ import { useLocale } from '@/app/useLocale.ts'
 export function WhatsAppButton() {
   const { copy } = useLocale()
 
+  if (!copy.whatsappNumber) {
+    return null
+  }
+
   return (
     <a
-      href="https://wa.me/15550142200"
+      href={`https://wa.me/${copy.whatsappNumber}`}
       target="_blank"
       rel="noreferrer"
       aria-label={copy.whatsappLabel}
@@ -26,9 +30,16 @@ export function BackToTop() {
       type="button"
       aria-label={copy.topLabel}
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className="fixed bottom-6 end-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-white text-sea shadow-lg ring-1 ring-black/5 transition hover:bg-paper"
+      className="fixed bottom-6 end-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-lg ring-1 ring-line transition hover:bg-offwhite"
     >
-      <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg
+        viewBox="0 0 24 24"
+        className="h-5 w-5"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      >
         <path d="M6 14l6-6 6 6" />
       </svg>
     </button>

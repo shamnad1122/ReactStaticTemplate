@@ -1,14 +1,25 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Source Sans 3', 'Noto Sans Arabic', 'Segoe UI', sans-serif;
-  --color-sea: #1e4f96;
-  --color-sea-deep: #0c4c86;
-  --color-foam: #5ec8ea;
-  --color-ink: #2f2c28;
-  --color-body: #6d655c;
-  --color-line: #e7e5e4;
-  --color-paper: #f4f5f6;
+  --font-sans: 'Inter', 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+
+  /* Marine-inspired design system */
+  --color-navy: #082B3A;
+  --color-ocean: #0D5268;
+  --color-teal: #087F83;
+  --color-aqua: #DDF3F1;
+  --color-offwhite: #F7FAF9;
+  --color-ink: #172B35;
+  --color-muted: #687B83;
+  --color-line: #DCE6E8;
+
+  /* Compatibility aliases for existing tokens */
+  --color-sea: #0D5268;
+  --color-sea-deep: #082B3A;
+  --color-foam: #087F83;
+  --color-body: #687B83;
+  --color-paper: #F7FAF9;
 }
 
 html {
@@ -19,9 +30,16 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   color: var(--color-ink);
-  background: #fff;
+  background: #ffffff;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
 }
 
 #root {
