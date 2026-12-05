@@ -1,67 +1,109 @@
+import { Link } from 'react-router-dom'
 import { useLocale } from '@/app/useLocale.ts'
 import { Logo } from '@/components/common/Logo.tsx'
 import { Container } from '@/components/layout/Container.tsx'
-
-function PinIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z" />
-      <circle cx="12" cy="10" r="2.5" />
-    </svg>
-  )
-}
+import { companyConfig } from '@/content/company.ts'
 
 export function SiteFooter() {
   const { copy } = useLocale()
 
   return (
-    <footer className="bg-gradient-to-b from-[#176eae] to-sea-deep text-white">
-      <Container className="grid gap-10 py-12 md:grid-cols-[1.1fr_1fr_1fr_1fr]">
+    <footer className="bg-navy text-white">
+      <Container className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.9fr_1.2fr]">
         <div>
-          <div className="rounded-xl bg-white/95 p-3 text-ink">
-            <Logo compact />
-          </div>
-          <div className="mt-5 flex gap-3">
-            {['Facebook', 'X', 'Instagram', 'YouTube'].map((name) => (
-              <a
-                key={name}
-                href="https://example.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label={name}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/50 text-xs"
-              >
-                {name.slice(0, 1)}
-              </a>
-            ))}
-          </div>
+          <Logo compact inverted />
+          <p className="mt-4 max-w-xs text-sm leading-6 text-aqua/80">{copy.brandTagline}</p>
         </div>
-        {copy.offices.map((office) => (
-          <div key={office.id} className="space-y-3 text-sm">
-            <p className="flex gap-2 font-semibold">
-              <PinIcon />
-              <span>{office.place}</span>
-            </p>
-            <p>
-              <a
-                href={`tel:${office.phone.replace(/[^\d+]/g, '')}`}
-                dir="ltr"
-                className="inline-block hover:underline"
-              >
-                {office.phone}
-              </a>
-            </p>
-            <p>
-              <a href={`mailto:${office.email}`} dir="ltr" className="inline-block hover:underline">
-                {office.email}
-              </a>
-            </p>
-            <p className="text-white/85">{office.hours}</p>
-          </div>
-        ))}
+
+        <div>
+          <h2 className="font-display text-xs font-bold uppercase tracking-[0.16em] text-aqua">
+            {copy.footerNavTitle}
+          </h2>
+          <ul className="mt-4 space-y-2.5 text-sm text-white/85">
+            <li>
+              <Link to="/" className="transition hover:text-aqua">
+                {copy.nav.home}
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="transition hover:text-aqua">
+                {copy.nav.about}
+              </Link>
+            </li>
+            <li>
+              <Link to="/products" className="transition hover:text-aqua">
+                {copy.nav.products}
+              </Link>
+            </li>
+            <li>
+              <Link to="/#why-choose-us" className="transition hover:text-aqua">
+                {copy.nav.whyUs}
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="transition hover:text-aqua">
+                {copy.nav.contact}
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="font-display text-xs font-bold uppercase tracking-[0.16em] text-aqua">
+            {copy.footerCategoriesTitle}
+          </h2>
+          <ul className="mt-4 space-y-2.5 text-sm text-white/85">
+            {copy.categories.map((category) => (
+              <li key={category.id}>
+                <Link
+                  to={`/products?category=${category.id}`}
+                  className="transition hover:text-aqua"
+                >
+                  {category.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="font-display text-xs font-bold uppercase tracking-[0.16em] text-aqua">
+            {copy.footerInfoTitle}
+          </h2>
+          <ul className="mt-4 space-y-2.5 text-sm text-white/85">
+            <li>{copy.locationLabel}</li>
+            <li>
+              {companyConfig.storageCapacity} • {companyConfig.productionCapacity}
+            </li>
+            {companyConfig.address ? <li>{companyConfig.address}</li> : null}
+            {companyConfig.phone ? (
+              <li>
+                <a
+                  href={`tel:${companyConfig.phone.replace(/[^\d+]/g, '')}`}
+                  dir="ltr"
+                  className="hover:text-aqua hover:underline"
+                >
+                  {companyConfig.phone}
+                </a>
+              </li>
+            ) : null}
+            {companyConfig.email ? (
+              <li>
+                <a
+                  href={`mailto:${companyConfig.email}`}
+                  dir="ltr"
+                  className="hover:text-aqua hover:underline"
+                >
+                  {companyConfig.email}
+                </a>
+              </li>
+            ) : null}
+          </ul>
+        </div>
       </Container>
-      <div className="border-t border-white/15">
-        <Container className="space-y-1 py-4 text-center text-xs text-white/80">
+
+      <div className="border-t border-white/10">
+        <Container className="flex flex-col items-center justify-between gap-2 py-5 text-center text-xs text-white/70 sm:flex-row sm:text-start">
           <p>{copy.rights}</p>
           <p>{copy.photoCredit}</p>
         </Container>

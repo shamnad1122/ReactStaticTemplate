@@ -1,24 +1,60 @@
 import { useLocale } from '@/app/useLocale.ts'
 
-export function Logo({ compact = false }: { compact?: boolean }) {
+export function Logo({
+  compact = false,
+  inverted = false,
+}: {
+  compact?: boolean
+  inverted?: boolean
+}) {
   const { copy } = useLocale()
 
   return (
     <span className="flex items-center gap-3">
-      <span className={`leading-tight ${compact ? 'max-w-[9.5rem]' : ''}`}>
-        <span className="block text-[11px] font-semibold text-[#e07a2f]">{copy.brandKicker}</span>
-        <span className="block text-sm font-bold tracking-wide text-sea sm:text-[15px]">
+      <svg viewBox="0 0 56 44" className="h-10 w-12 shrink-0" aria-hidden="true">
+        <rect
+          x="2"
+          y="2"
+          width="52"
+          height="40"
+          rx="8"
+          fill={inverted ? '#0D5268' : '#DDF3F1'}
+        />
+        <path
+          d="M8 24c8-7 14-7 20 0s12 7 20 0"
+          fill="none"
+          stroke={inverted ? '#DDF3F1' : '#082B3A'}
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M8 32c8-5.5 14-5.5 20 0s12 5.5 20 0"
+          fill="none"
+          stroke="#087F83"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M34 11c5 1.4 8 5.2 8 5.2s-4 0-6.8 1.5c-2.6 1.3-5.2-1.3-5.2-1.3s1.2-4 4-5.4z"
+          fill={inverted ? '#FFFFFF' : '#0D5268'}
+        />
+      </svg>
+      <span className={`leading-tight ${compact ? 'max-w-[14rem]' : 'max-w-[16rem] sm:max-w-[20rem]'}`}>
+        <span
+          className={`block text-[10px] font-semibold uppercase tracking-[0.14em] ${
+            inverted ? 'text-aqua/85' : 'text-teal'
+          }`}
+        >
+          {copy.brandKicker}
+        </span>
+        <span
+          className={`block font-display text-xs font-bold leading-snug tracking-wide sm:text-sm ${
+            inverted ? 'text-white' : 'text-navy'
+          }`}
+        >
           {copy.brandName}
         </span>
-        <span className="block text-[11px] font-semibold tracking-[0.14em] text-sea/80">
-          {copy.brandLegal}
-        </span>
       </span>
-      <svg viewBox="0 0 72 48" className="h-11 w-16 shrink-0" aria-hidden="true">
-        <path d="M4 28c10-10 18-10 28 0s18 10 32 0" fill="none" stroke="#1e4f96" strokeWidth="4" />
-        <path d="M4 38c10-8 18-8 28 0s18 8 32 0" fill="none" stroke="#5ec8ea" strokeWidth="4" />
-        <path d="M46 10c8 2 12 8 12 8s-6 0-10 2c-4 2-8-2-8-2s2-6 6-8z" fill="#f0a04b" />
-      </svg>
     </span>
   )
 }

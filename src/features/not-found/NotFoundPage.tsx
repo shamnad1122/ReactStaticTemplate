@@ -9,10 +9,15 @@ export function NotFoundPage() {
 
   return (
     <Container className="py-24 text-center">
-      <h1 className="text-3xl font-semibold text-sea">{copy.page.notFoundTitle}</h1>
-      <p className="mt-3 text-body">{copy.page.notFoundText}</p>
-      <div className="mt-6">
-        <PillLink to="/">{copy.page.notFoundCta}</PillLink>
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal">404</p>
+      <h1 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
+        {copy.page.notFoundTitle}
+      </h1>
+      <p className="mt-3 text-base text-muted">{copy.page.notFoundText}</p>
+      <div className="mt-7">
+        <PillLink to="/" variant="primary">
+          {copy.page.notFoundCta}
+        </PillLink>
       </div>
     </Container>
   )

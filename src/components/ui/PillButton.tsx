@@ -1,12 +1,33 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
-const pillClass =
-  'inline-flex items-center justify-center rounded-full bg-sea px-7 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#173e78] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sea'
+type Variant = 'primary' | 'secondary' | 'light'
 
-export function PillLink({ to, children }: { to: string; children: ReactNode }) {
+const variantClasses: Record<Variant, string> = {
+  primary:
+    'bg-teal text-white hover:bg-ocean focus-visible:outline-teal shadow-sm',
+  secondary:
+    'bg-white text-navy ring-1 ring-line hover:bg-offwhite focus-visible:outline-ocean',
+  light:
+    'bg-white text-navy hover:bg-aqua focus-visible:outline-white shadow-sm',
+}
+
+const baseClass =
+  'inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2'
+
+export function PillLink({
+  to,
+  children,
+  variant = 'primary',
+  className = '',
+}: {
+  to: string
+  children: ReactNode
+  variant?: Variant
+  className?: string
+}) {
   return (
-    <Link to={to} className={pillClass}>
+    <Link to={to} className={`${baseClass} ${variantClasses[variant]} ${className}`}>
       {children}
     </Link>
   )
@@ -15,7 +36,14 @@ export function PillLink({ to, children }: { to: string; children: ReactNode }) 
 export function PillButton({
   className = '',
   type = 'button',
+  variant = 'primary',
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement>) {
-  return <button type={type} className={`${pillClass} ${className}`} {...props} />
+}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
+  return (
+    <button
+      type={type}
+      className={`${baseClass} ${variantClasses[variant]} ${className}`}
+      {...props}
+    />
+  )
 }
