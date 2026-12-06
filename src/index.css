@@ -2,24 +2,28 @@
 
 @theme {
   --font-sans: 'Inter', 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Noto Sans Arabic', Georgia, serif;
 
-  /* Marine-inspired design system */
-  --color-navy: #082B3A;
-  --color-ocean: #0D5268;
-  --color-teal: #087F83;
-  --color-aqua: #DDF3F1;
-  --color-offwhite: #F7FAF9;
-  --color-ink: #172B35;
-  --color-muted: #687B83;
-  --color-line: #DCE6E8;
+  /* Luxury Marine & Champagne Gold design system */
+  --color-navy: #0B1A2A;
+  --color-navy-light: #152638;
+  --color-gold: #C8A96A;
+  --color-gold-light: #DEC285;
+  --color-gold-dark: #A6884C;
+  --color-offwhite: #F6F7F8;
+  --color-ink: #1A2530;
+  --color-muted: #5C6873;
+  --color-line: #E2E5E8;
 
-  /* Compatibility aliases for existing tokens */
-  --color-sea: #0D5268;
-  --color-sea-deep: #082B3A;
-  --color-foam: #087F83;
-  --color-body: #687B83;
-  --color-paper: #F7FAF9;
+  /* Compatibility aliases */
+  --color-ocean: #152638;
+  --color-teal: #C8A96A;
+  --color-aqua: #F3EAD6;
+  --color-sea: #152638;
+  --color-sea-deep: #0B1A2A;
+  --color-foam: #C8A96A;
+  --color-body: #5C6873;
+  --color-paper: #F6F7F8;
 }
 
 html {

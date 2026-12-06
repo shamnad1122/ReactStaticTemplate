@@ -64,8 +64,8 @@ export function ContactPage() {
       <section className="bg-offwhite py-14 sm:py-16">
         <Container className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr]">
           {sent ? (
-            <div className="rounded-2xl border border-line bg-white p-8 shadow-xs">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-aqua text-ocean">
+            <div className="border border-line bg-white p-8 shadow-xs">
+              <div className="inline-flex h-11 w-11 items-center justify-center bg-navy text-gold">
                 <svg viewBox="0 0 20 20" className="h-6 w-6" fill="currentColor" aria-hidden="true">
                   <path
                     fillRule="evenodd"
@@ -89,7 +89,7 @@ export function ContactPage() {
             </div>
           ) : (
             <form
-              className="space-y-5 rounded-2xl border border-line bg-white p-6 shadow-xs sm:p-8"
+              className="space-y-5 border border-line bg-white p-6 shadow-xs sm:p-8"
               onSubmit={onSubmit}
               noValidate
             >
@@ -118,17 +118,17 @@ export function ContactPage() {
                   onChange={(value) => update('subject', value)}
                 />
               </div>
-              <label className="block text-sm font-semibold text-ink">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-ink">
                 {copy.page.formMessage}
                 <textarea
                   value={values.message}
                   onChange={(event) => update('message', event.target.value)}
                   rows={5}
-                  className="mt-1.5 w-full rounded-lg border border-line bg-offwhite px-3.5 py-2.5 text-sm font-normal text-ink outline-none transition focus:border-teal focus:bg-white"
+                  className="mt-1.5 w-full border border-line bg-offwhite px-3.5 py-2.5 text-sm font-normal text-ink outline-none transition focus:border-gold focus:bg-white"
                 />
               </label>
               {error ? (
-                <p role="alert" className="rounded-lg bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+                <p role="alert" className="bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
                   {error}
                 </p>
               ) : null}
@@ -138,33 +138,39 @@ export function ContactPage() {
             </form>
           )}
 
-          <aside className="space-y-6 rounded-2xl bg-navy p-6 text-sm text-white sm:p-8">
-            <h2 className="font-display text-lg font-bold text-aqua">
+          <aside className="space-y-6 border border-gold/30 bg-navy p-6 text-sm text-white sm:p-8">
+            <h2 className="font-display text-xl font-semibold uppercase tracking-wide text-gold">
               {copy.page.companyInfoTitle}
             </h2>
             <div className="space-y-3 border-b border-white/10 pb-5">
               <p className="font-semibold text-white">{companyConfig.name}</p>
-              <p className="text-aqua/90">{copy.locationLabel}</p>
-              <p className="text-xs text-white/75">
+              {companyConfig.contactPerson ? (
+                <p className="text-gold">
+                  {companyConfig.contactPerson}
+                  {companyConfig.contactRole ? ` — ${companyConfig.contactRole}` : ''}
+                </p>
+              ) : null}
+              <p className="text-white/80">{copy.locationLabel}</p>
+              <p className="text-xs text-white/65">
                 {companyConfig.storageCapacity} • {companyConfig.productionCapacity}
               </p>
             </div>
             {companyConfig.address || companyConfig.phone || companyConfig.email ? (
-              <div className="space-y-2 text-aqua/90">
+              <div className="space-y-2.5 text-white/85">
                 {companyConfig.address ? <p>{companyConfig.address}</p> : null}
                 {companyConfig.phone ? (
                   <p dir="ltr">
                     <a
-                      href={`tel:${companyConfig.phone.replace(/[^\d+]/g, '')}`}
-                      className="hover:underline"
+                      href={`tel:+91${companyConfig.phone.replace(/[^\d]/g, '')}`}
+                      className="text-gold hover:underline"
                     >
-                      {companyConfig.phone}
+                      Mob: {companyConfig.phone}
                     </a>
                   </p>
                 ) : null}
                 {companyConfig.email ? (
                   <p dir="ltr">
-                    <a href={`mailto:${companyConfig.email}`} className="hover:underline">
+                    <a href={`mailto:${companyConfig.email}`} className="text-gold hover:underline">
                       {companyConfig.email}
                     </a>
                   </p>
@@ -177,7 +183,7 @@ export function ContactPage() {
                   href={`https://wa.me/${copy.whatsappNumber}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex w-full items-center justify-center rounded-lg border border-white/25 bg-ocean px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal"
+                  className="inline-flex w-full items-center justify-center border border-white/25 bg-ocean px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gold hover:text-navy"
                 >
                   {copy.ctaWhatsapp}
                 </a>
@@ -202,13 +208,13 @@ function Field({
   type?: string
 }) {
   return (
-    <label className="block text-sm font-semibold text-ink">
+    <label className="block text-xs font-semibold uppercase tracking-wider text-ink">
       {label}
       <input
         type={type}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-1.5 w-full rounded-lg border border-line bg-offwhite px-3.5 py-2.5 text-sm font-normal text-ink outline-none transition focus:border-teal focus:bg-white"
+        className="mt-1.5 w-full border border-line bg-offwhite px-3.5 py-2.5 text-sm font-normal text-ink outline-none transition focus:border-gold focus:bg-white"
       />
     </label>
   )

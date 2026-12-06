@@ -12,29 +12,27 @@ export function HeroSection() {
         alt={copy.heroAlt}
         fetchPriority="high"
         decoding="async"
-        className="absolute inset-0 h-full w-full object-cover object-center opacity-45"
+        className="absolute inset-0 h-full w-full object-cover object-center opacity-70"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/45"
+        className="absolute inset-0 bg-gradient-to-r from-[#0B1A2A]/90 via-[#0B1A2A]/65 to-[#0B1A2A]/25"
         aria-hidden="true"
       />
-      <Container className="relative py-20 sm:py-28 lg:py-32">
+      <Container className="relative py-24 sm:py-32 lg:py-40">
         <div className="max-w-2xl">
-          <p className="inline-flex items-center rounded-full border border-aqua/30 bg-navy/60 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-aqua">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
             {copy.heroKicker}
           </p>
-          <h1 className="mt-5 font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+          <h1 className="mt-4 font-display text-4xl font-semibold uppercase leading-[1.08] tracking-wide text-white sm:text-5xl lg:text-6xl">
             {copy.heroTitle}
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-7 text-aqua/90 sm:text-lg">
+          <p className="mt-4 max-w-xl font-display text-lg leading-relaxed text-white/90 sm:text-xl">
             {copy.heroSubtitle}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3.5">
-            <PillLink to="/products" variant="primary">
-              {copy.heroPrimaryCta}
-            </PillLink>
-            <PillLink to="/contact" variant="light">
-              {copy.heroSecondaryCta}
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <PillLink to="/products" variant="outline-gold">
+              <span>{copy.heroPrimaryCta}</span>
+              <span aria-hidden="true">→</span>
             </PillLink>
           </div>
         </div>

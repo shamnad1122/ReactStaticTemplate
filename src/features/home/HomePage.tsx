@@ -4,7 +4,6 @@ import { AboutPreview } from '@/features/home/components/AboutPreview.tsx'
 import { ContactCta } from '@/features/home/components/ContactCta.tsx'
 import { FeaturedProducts } from '@/features/home/components/FeaturedProducts.tsx'
 import { HeroSection } from '@/features/home/components/HeroSection.tsx'
-import { QualityHandling } from '@/features/home/components/QualityHandling.tsx'
 import { WhyChooseUs } from '@/features/home/components/WhyChooseUs.tsx'
 
 export function HomePage() {
@@ -17,7 +16,6 @@ export function HomePage() {
       <AboutPreview />
       <FeaturedProducts />
       <WhyChooseUs />
-      <QualityHandling />
       <ContactCta />
     </>
   )
