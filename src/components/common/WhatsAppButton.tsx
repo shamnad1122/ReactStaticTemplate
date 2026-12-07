@@ -30,11 +30,11 @@ export function BackToTop() {
       type="button"
       aria-label={copy.topLabel}
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className="fixed bottom-6 end-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-lg ring-1 ring-line transition hover:bg-offwhite"
+      className="fixed bottom-6 end-6 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-navy-light/90 text-gold shadow-lg backdrop-blur-xs transition hover:border-gold hover:bg-gold hover:text-navy"
     >
       <svg
         viewBox="0 0 24 24"
-        className="h-5 w-5"
+        className="h-4 w-4"
         aria-hidden="true"
         fill="none"
         stroke="currentColor"

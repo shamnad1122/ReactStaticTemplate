@@ -74,21 +74,22 @@ export function ProductsPage() {
         kicker={copy.featuredKicker}
         title={copy.page.productsTitle}
         intro={copy.page.productsIntro}
+        backgroundImage="/images/products-banner.jpg"
       />
 
-      <section className="bg-offwhite py-12 sm:py-16">
+      <section className="bg-white py-12 sm:py-16">
         <Container>
-          <div className="flex flex-col gap-4 rounded-xl border border-line bg-white p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 border border-line bg-offwhite p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2" role="tablist" aria-label={copy.page.productsTitle}>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeFilter === 'all'}
                 onClick={() => selectFilter('all')}
-                className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+                className={`px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider transition sm:text-xs ${
                   activeFilter === 'all'
-                    ? 'bg-navy text-white'
-                    : 'bg-offwhite text-ink hover:bg-aqua/60 hover:text-ocean'
+                    ? 'bg-navy text-gold'
+                    : 'border border-line bg-white text-ink hover:border-gold hover:text-navy'
                 }`}
               >
                 {copy.page.filterAll} ({counts.all})
@@ -100,10 +101,10 @@ export function ProductsPage() {
                   role="tab"
                   aria-selected={activeFilter === cat.id}
                   onClick={() => selectFilter(cat.id)}
-                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+                  className={`px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider transition sm:text-xs ${
                     activeFilter === cat.id
-                      ? 'bg-navy text-white'
-                      : 'bg-offwhite text-ink hover:bg-aqua/60 hover:text-ocean'
+                      ? 'bg-navy text-gold'
+                      : 'border border-line bg-white text-ink hover:border-gold hover:text-navy'
                   }`}
                 >
                   {cat.label} ({counts[cat.id] ?? 0})
@@ -129,15 +130,15 @@ export function ProductsPage() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={copy.page.searchPlaceholder}
                 aria-label={copy.page.searchPlaceholder}
-                className="w-full rounded-lg border border-line bg-offwhite py-2 ps-9 pe-3 text-sm text-ink outline-none transition focus:border-teal focus:bg-white"
+                className="w-full border border-line bg-white py-2 ps-9 pe-3 text-sm text-ink outline-none transition focus:border-gold"
               />
             </div>
           </div>
 
-          <p className="mt-6 text-sm font-medium text-muted">{countText}</p>
+          <p className="mt-6 text-xs font-medium uppercase tracking-wider text-muted">{countText}</p>
 
           {filteredProducts.length === 0 ? (
-            <div className="mt-8 rounded-xl border border-line bg-white p-12 text-center">
+            <div className="mt-8 border border-line bg-offwhite p-12 text-center">
               <p className="text-base text-muted">{copy.page.noResults}</p>
               <div className="mt-5">
                 <PillButton

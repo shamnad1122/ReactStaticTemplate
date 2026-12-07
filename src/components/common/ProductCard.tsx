@@ -8,8 +8,8 @@ export function ProductCard({
   categoryLabel: string
 }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-line bg-white transition duration-200 hover:-translate-y-0.5 hover:border-teal/40 hover:shadow-md">
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-offwhite">
+    <article className="group flex flex-col overflow-hidden bg-white transition duration-200 hover:-translate-y-0.5">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3F4F5] p-2">
         <img
           src={product.image}
           alt={product.imageAlt}
@@ -17,20 +17,19 @@ export function ProductCard({
           decoding="async"
           className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
         />
+        <span className="absolute start-3 top-3 bg-navy/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold backdrop-blur-xs">
+          {categoryLabel}
+        </span>
       </div>
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-md bg-aqua px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ocean">
-            {categoryLabel}
-          </span>
-        </div>
-        <h3 className="mt-3 font-display text-lg font-bold leading-snug text-ink">
+      <div className="flex flex-1 flex-col items-center px-3 pt-4 pb-5 text-center">
+        <h3 className="font-display text-xl font-semibold leading-snug text-ink">
           {product.name}
         </h3>
-        <p className="mt-0.5 text-xs italic text-muted" dir="ltr">
+        <div className="my-2.5 h-[1px] w-8 bg-gold" aria-hidden="true" />
+        <p className="text-[11px] italic text-muted" dir="ltr">
           {product.scientificName}
         </p>
-        <p className="mt-2.5 text-sm leading-6 text-muted">{product.summary}</p>
+        <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted">{product.summary}</p>
       </div>
     </article>
   )

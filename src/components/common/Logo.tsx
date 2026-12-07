@@ -1,54 +1,47 @@
 import { useLocale } from '@/app/useLocale.ts'
 
+export function CompassEmblem({ className = 'h-12 w-20' }: { className?: string }) {
+  return (
+    <span
+      className={`inline-flex items-center justify-center overflow-hidden rounded-full bg-[#F5EFE2] px-2.5 py-1.5 shadow-md ring-1 ring-gold/60 ${className}`}
+    >
+      <img
+        src="/images/logo-sr.png"
+        alt="Asian Marine SR Group Logo"
+        className="h-full w-full object-contain"
+      />
+    </span>
+  )
+}
+
 export function Logo({
   compact = false,
   inverted = false,
+  emblemOnly = false,
 }: {
   compact?: boolean
   inverted?: boolean
+  emblemOnly?: boolean
 }) {
   const { copy } = useLocale()
 
+  if (emblemOnly) {
+    return <CompassEmblem className="h-12 w-20 sm:h-14 sm:w-24" />
+  }
+
   return (
     <span className="flex items-center gap-3">
-      <svg viewBox="0 0 56 44" className="h-10 w-12 shrink-0" aria-hidden="true">
-        <rect
-          x="2"
-          y="2"
-          width="52"
-          height="40"
-          rx="8"
-          fill={inverted ? '#0D5268' : '#DDF3F1'}
-        />
-        <path
-          d="M8 24c8-7 14-7 20 0s12 7 20 0"
-          fill="none"
-          stroke={inverted ? '#DDF3F1' : '#082B3A'}
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M8 32c8-5.5 14-5.5 20 0s12 5.5 20 0"
-          fill="none"
-          stroke="#087F83"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M34 11c5 1.4 8 5.2 8 5.2s-4 0-6.8 1.5c-2.6 1.3-5.2-1.3-5.2-1.3s1.2-4 4-5.4z"
-          fill={inverted ? '#FFFFFF' : '#0D5268'}
-        />
-      </svg>
+      <CompassEmblem className="h-11 w-16 shrink-0" />
       <span className={`leading-tight ${compact ? 'max-w-[14rem]' : 'max-w-[16rem] sm:max-w-[20rem]'}`}>
         <span
-          className={`block text-[10px] font-semibold uppercase tracking-[0.14em] ${
-            inverted ? 'text-aqua/85' : 'text-teal'
+          className={`block text-[10px] font-semibold uppercase tracking-[0.16em] ${
+            inverted ? 'text-gold' : 'text-gold-dark'
           }`}
         >
           {copy.brandKicker}
         </span>
         <span
-          className={`block font-display text-xs font-bold leading-snug tracking-wide sm:text-sm ${
+          className={`block font-display text-sm font-bold leading-snug tracking-wide sm:text-base ${
             inverted ? 'text-white' : 'text-navy'
           }`}
         >
