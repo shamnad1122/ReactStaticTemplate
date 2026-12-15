@@ -77,19 +77,19 @@ export function ProductsPage() {
         backgroundImage="/images/products-banner.jpg"
       />
 
-      <section className="bg-white py-12 sm:py-16">
+      <section className="bg-mist py-12 sm:py-16">
         <Container>
-          <div className="flex flex-col gap-4 border border-line bg-offwhite p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-4 shadow-2xs sm:p-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2" role="tablist" aria-label={copy.page.productsTitle}>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeFilter === 'all'}
                 onClick={() => selectFilter('all')}
-                className={`px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider transition sm:text-xs ${
+                className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                   activeFilter === 'all'
-                    ? 'bg-navy text-gold'
-                    : 'border border-line bg-white text-ink hover:border-gold hover:text-navy'
+                    ? 'bg-teal text-white shadow-2xs'
+                    : 'border border-line bg-mist/60 text-navy hover:border-teal hover:bg-teal-soft/50 hover:text-teal'
                 }`}
               >
                 {copy.page.filterAll} ({counts.all})
@@ -101,10 +101,10 @@ export function ProductsPage() {
                   role="tab"
                   aria-selected={activeFilter === cat.id}
                   onClick={() => selectFilter(cat.id)}
-                  className={`px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider transition sm:text-xs ${
+                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                     activeFilter === cat.id
-                      ? 'bg-navy text-gold'
-                      : 'border border-line bg-white text-ink hover:border-gold hover:text-navy'
+                      ? 'bg-teal text-white shadow-2xs'
+                      : 'border border-line bg-mist/60 text-navy hover:border-teal hover:bg-teal-soft/50 hover:text-teal'
                   }`}
                 >
                   {cat.label} ({counts[cat.id] ?? 0})
@@ -115,7 +115,7 @@ export function ProductsPage() {
             <div className="relative w-full lg:w-72">
               <svg
                 viewBox="0 0 24 24"
-                className="pointer-events-none absolute top-1/2 start-3 h-4 w-4 -translate-y-1/2 text-muted"
+                className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-muted"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
@@ -130,15 +130,15 @@ export function ProductsPage() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={copy.page.searchPlaceholder}
                 aria-label={copy.page.searchPlaceholder}
-                className="w-full border border-line bg-white py-2 ps-9 pe-3 text-sm text-ink outline-none transition focus:border-gold"
+                className="w-full rounded-lg border border-line bg-mist/40 py-2.5 ps-10 pe-3 text-sm text-navy outline-none transition placeholder:text-muted focus:border-teal focus:bg-white focus:ring-2 focus:ring-teal/20"
               />
             </div>
           </div>
 
-          <p className="mt-6 text-xs font-medium uppercase tracking-wider text-muted">{countText}</p>
+          <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-muted">{countText}</p>
 
           {filteredProducts.length === 0 ? (
-            <div className="mt-8 border border-line bg-offwhite p-12 text-center">
+            <div className="mt-8 rounded-2xl border border-line bg-white p-12 text-center shadow-2xs">
               <p className="text-base text-muted">{copy.page.noResults}</p>
               <div className="mt-5">
                 <PillButton

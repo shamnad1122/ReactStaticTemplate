@@ -6,7 +6,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader.tsx'
 
 export function SiteLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-ink">
+    <div className="flex min-h-screen flex-col bg-mist text-ink">
       <ScrollToTop />
       <SiteHeader />
       <main id="content" className="flex-1">

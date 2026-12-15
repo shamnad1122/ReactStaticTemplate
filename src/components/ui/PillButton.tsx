@@ -1,21 +1,19 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
-type Variant = 'primary' | 'secondary' | 'light' | 'outline-gold'
+type Variant = 'primary' | 'secondary' | 'light'
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    'bg-gold text-navy hover:bg-gold-light focus-visible:outline-gold shadow-sm',
+    'bg-teal text-white hover:bg-teal-dark focus-visible:outline-teal shadow-sm hover:shadow-md hover:-translate-y-0.5',
   secondary:
-    'bg-white text-navy ring-1 ring-line hover:ring-gold hover:bg-offwhite focus-visible:outline-navy',
+    'bg-white text-teal border border-teal hover:bg-teal-soft focus-visible:outline-teal hover:-translate-y-0.5',
   light:
-    'bg-white text-navy hover:bg-aqua focus-visible:outline-white shadow-sm',
-  'outline-gold':
-    'border border-gold/80 bg-transparent text-white hover:bg-gold hover:text-navy focus-visible:outline-gold',
+    'bg-white text-navy border border-line hover:bg-mist focus-visible:outline-navy shadow-xs hover:-translate-y-0.5',
 }
 
 const baseClass =
-  'inline-flex items-center justify-center gap-2 rounded-xs px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2'
+  'inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-xs font-semibold tracking-wide transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2'
 
 export function PillLink({
   to,

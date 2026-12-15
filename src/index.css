@@ -2,28 +2,26 @@
 
 @theme {
   --font-sans: 'Inter', 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Cormorant Garamond', 'Noto Sans Arabic', Georgia, serif;
+  --font-display: 'Manrope', 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif;
 
-  /* Coastal Sea-Teal & Ice-Aqua design system */
-  --color-navy: #1A4E61;
-  --color-navy-light: #2B6D80;
-  --color-gold: #8DC4CF;
-  --color-gold-light: #B8DFE6;
-  --color-gold-dark: #2B6D80;
-  --color-offwhite: #F3F8F9;
-  --color-ink: #133E4F;
-  --color-muted: #4E6D78;
-  --color-line: #D2E3E8;
+  /* Ocean-inspired light theme palette */
+  --color-navy: #123B4A;
+  --color-navy-light: #1B4E60;
+  --color-teal: #167477;
+  --color-teal-dark: #105B5E;
+  --color-teal-soft: #E8F2F2;
+  --color-teal-light: #5CC2C5;
+  --color-mist: #F4F8F7;
+  --color-surface: #FFFFFF;
+  --color-ink: #123B4A;
+  --color-muted: #52666D;
+  --color-line: #E3ECEB;
+  --color-gold: #D8A640;
+  --color-coral: #D94B4B;
 
-  /* Compatibility aliases */
-  --color-ocean: #2B6D80;
-  --color-teal: #8DC4CF;
-  --color-aqua: #E3F1F4;
-  --color-sea: #2B6D80;
-  --color-sea-deep: #1A4E61;
-  --color-foam: #C8A96A;
-  --color-body: #5C6873;
-  --color-paper: #F6F7F8;
+  /* Semantic aliases */
+  --color-offwhite: #F4F8F7;
+  --color-aqua: #E8F2F2;
 }
 
 html {
@@ -34,7 +32,7 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   color: var(--color-ink);
-  background: #ffffff;
+  background: var(--color-mist);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -44,6 +42,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
+  letter-spacing: -0.015em;
 }
 
 #root {

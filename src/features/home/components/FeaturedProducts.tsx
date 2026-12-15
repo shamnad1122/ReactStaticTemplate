@@ -10,16 +10,16 @@ export function FeaturedProducts() {
   const featured = copy.products.filter((product) => product.featured).slice(0, 4)
 
   return (
-    <section className="bg-white py-16 sm:py-24">
+    <section className="bg-mist py-16 sm:py-24">
       <Container>
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-dark">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal">
             {copy.featuredKicker}
           </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold uppercase tracking-wide text-ink sm:text-4xl">
+          <h2 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
             {copy.featuredTitle}
           </h2>
-          <p className="mt-3 text-sm leading-6 text-muted">{copy.featuredSubtitle}</p>
+          <p className="mt-3 text-sm leading-6 text-muted sm:text-base">{copy.featuredSubtitle}</p>
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -32,19 +32,19 @@ export function FeaturedProducts() {
           ))}
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5">
           {copy.categories.map((category) => (
             <Link
               key={category.id}
               to={`/products?category=${category.id}`}
-              className="border border-line bg-offwhite px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink transition hover:border-gold hover:text-gold-dark"
+              className="rounded-full border border-line bg-white px-4 py-1.5 text-xs font-semibold text-navy shadow-2xs transition hover:border-teal hover:bg-teal-soft/50 hover:text-teal"
             >
               {category.label}
             </Link>
           ))}
         </div>
 
-        <div className="mt-8 text-center">
+        <div className="mt-9 text-center">
           <PillLink to="/products" variant="primary">
             <span>{copy.viewAllProducts}</span>
             <span aria-hidden="true">→</span>

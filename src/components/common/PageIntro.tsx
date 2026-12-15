@@ -12,25 +12,28 @@ export function PageIntro({
   backgroundImage?: string
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-gold/20 bg-navy text-white">
+    <section className="relative overflow-hidden border-b border-line bg-mist">
       <img
         src={backgroundImage}
         alt=""
         decoding="async"
-        className="absolute inset-0 h-full w-full object-cover object-center opacity-85"
+        className="absolute inset-0 h-full w-full object-cover object-center opacity-200"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/65 to-navy/45"
+        className="absolute inset-0 bg-gradient-to-r from-mist/40 via-mist/20 to-mist/1"
         aria-hidden="true"
       />
-      <Container className="relative py-14 sm:py-20">
+      <Container className="relative py-12 sm:py-16">
         {kicker ? (
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">{kicker}</p>
+          <div className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-teal shadow-2xs">
+            <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+            <span>{kicker}</span>
+          </div>
         ) : null}
-        <h1 className="mt-2 font-display text-4xl font-semibold uppercase tracking-wide text-white sm:text-5xl">
+        <h1 className="mt-4 font-display text-3xl font-extrabold text-navy sm:text-4xl lg:text-5xl">
           {title}
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-white/80 sm:text-base">{intro}</p>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-navy font-bold sm:text-base">{intro}</p>
       </Container>
     </section>
   )
