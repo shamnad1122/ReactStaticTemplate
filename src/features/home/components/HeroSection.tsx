@@ -15,7 +15,7 @@ export function HeroSection() {
         className="absolute inset-0 h-full w-full object-cover object-center opacity-70"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#0B1A2A]/90 via-[#0B1A2A]/65 to-[#0B1A2A]/25"
+        className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/65 to-navy/25"
         aria-hidden="true"
       />
       <Container className="relative py-24 sm:py-32 lg:py-40">

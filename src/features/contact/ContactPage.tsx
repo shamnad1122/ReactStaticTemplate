@@ -1,57 +1,12 @@
-import { useState } from 'react'
-import type { FormEvent } from 'react'
 import { usePageTitle } from '@/app/usePageTitle.ts'
 import { useLocale } from '@/app/useLocale.ts'
 import { PageIntro } from '@/components/common/PageIntro.tsx'
 import { Container } from '@/components/layout/Container.tsx'
-import { PillButton } from '@/components/ui/PillButton.tsx'
 import { companyConfig } from '@/content/company.ts'
-
-interface ContactValues {
-  name: string
-  email: string
-  phone: string
-  subject: string
-  message: string
-}
-
-const emptyValues: ContactValues = {
-  name: '',
-  email: '',
-  phone: '',
-  subject: '',
-  message: '',
-}
 
 export function ContactPage() {
   const { copy } = useLocale()
-  const [values, setValues] = useState<ContactValues>(emptyValues)
-  const [error, setError] = useState('')
-  const [sent, setSent] = useState(false)
   usePageTitle(copy.page.contactTitle, copy.page.contactMetaDescription)
-
-  function update(field: keyof ContactValues, value: string) {
-    setValues((current) => ({ ...current, [field]: value }))
-  }
-
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const emailReady = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())
-    const complete =
-      values.name.trim().length > 1 &&
-      emailReady &&
-      values.subject.trim().length > 1 &&
-      values.message.trim().length > 5
-
-    if (!complete) {
-      setError(copy.page.formError)
-      setSent(false)
-      return
-    }
-
-    setError('')
-    setSent(true)
-  }
 
   return (
     <>
@@ -61,83 +16,50 @@ export function ContactPage() {
         intro={copy.page.contactIntro}
       />
 
-      <section className="bg-offwhite py-14 sm:py-16">
-        <Container className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr]">
-          {sent ? (
-            <div className="border border-line bg-white p-8 shadow-xs">
-              <div className="inline-flex h-11 w-11 items-center justify-center bg-navy text-gold">
-                <svg viewBox="0 0 20 20" className="h-6 w-6" fill="currentColor" aria-hidden="true">
-                  <path
-                    fillRule="evenodd"
-                    d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.25 7.3a1 1 0 0 1-1.42 0l-3.25-3.27a1 1 0 1 1 1.42-1.41l2.54 2.55 6.54-6.58a1 1 0 0 1 1.414 0z"
-                    clipRule="evenodd"
-                  />
+      <section className="bg-offwhite py-14 sm:py-20">
+        <Container className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+          {/* Direct WhatsApp Inquiry Card */}
+          <div className="flex flex-col justify-between border border-line bg-white p-8 shadow-xs sm:p-10">
+            <div>
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25d366]/15 text-[#1ebe5b]">
+                <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true" fill="currentColor">
+                  <path d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.4a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 14.1c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.41-.14-.95-.31-1.63-.61-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.27.64-.4 1.02-.4.12 0 .23 0 .33.01.3.01.45-.05.7.54.24.58.84 2 .91 2.15.08.14.12.32.02.51-.1.19-.14.31-.28.48-.14.16-.29.36-.41.48-.14.14-.28.29-.12.55.16.27.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.17 1.34.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.1 1.54.73 1.8.86.27.13.44.2.51.31.06.11.06.64-.18 1.32z" />
                 </svg>
               </div>
-              <p className="mt-4 text-base leading-7 text-ink">{copy.page.formSuccess}</p>
-              <div className="mt-6">
-                <PillButton
-                  variant="primary"
-                  onClick={() => {
-                    setSent(false)
-                    setValues(emptyValues)
-                  }}
-                >
-                  {copy.page.formReset}
-                </PillButton>
-              </div>
-            </div>
-          ) : (
-            <form
-              className="space-y-5 border border-line bg-white p-6 shadow-xs sm:p-8"
-              onSubmit={onSubmit}
-              noValidate
-            >
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Field
-                  label={copy.page.formName}
-                  value={values.name}
-                  onChange={(value) => update('name', value)}
-                />
-                <Field
-                  label={copy.page.formEmail}
-                  type="email"
-                  value={values.email}
-                  onChange={(value) => update('email', value)}
-                />
-              </div>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Field
-                  label={copy.page.formPhone}
-                  value={values.phone}
-                  onChange={(value) => update('phone', value)}
-                />
-                <Field
-                  label={copy.page.formSubject}
-                  value={values.subject}
-                  onChange={(value) => update('subject', value)}
-                />
-              </div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-ink">
-                {copy.page.formMessage}
-                <textarea
-                  value={values.message}
-                  onChange={(event) => update('message', event.target.value)}
-                  rows={5}
-                  className="mt-1.5 w-full border border-line bg-offwhite px-3.5 py-2.5 text-sm font-normal text-ink outline-none transition focus:border-gold focus:bg-white"
-                />
-              </label>
-              {error ? (
-                <p role="alert" className="bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
-                  {error}
+              <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-dark">
+                Direct Export Inquiries
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-semibold uppercase tracking-wide text-navy sm:text-4xl">
+                Connect via WhatsApp
+              </h2>
+              <p className="mt-4 max-w-lg text-sm leading-7 text-muted">
+                All product inquiries, bulk export orders, and specification requests are handled directly through WhatsApp for fast and personal assistance.
+              </p>
+              {companyConfig.phone ? (
+                <p className="mt-4 text-sm font-semibold text-ink">
+                  WhatsApp / Mobile: <span className="text-navy">{companyConfig.phone}</span>
                 </p>
               ) : null}
-              <PillButton type="submit" variant="primary">
-                {copy.page.formSubmit}
-              </PillButton>
-            </form>
-          )}
+            </div>
 
+            {copy.whatsappNumber ? (
+              <div className="mt-8">
+                <a
+                  href={`https://wa.me/${copy.whatsappNumber}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 bg-[#25d366] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-sm transition hover:bg-[#1ebe5b]"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="currentColor">
+                    <path d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.4a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 14.1c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.41-.14-.95-.31-1.63-.61-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.27.64-.4 1.02-.4.12 0 .23 0 .33.01.3.01.45-.05.7.54.24.58.84 2 .91 2.15.08.14.12.32.02.51-.1.19-.14.31-.28.48-.14.16-.29.36-.41.48-.14.14-.28.29-.12.55.16.27.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.17 1.34.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.1 1.54.73 1.8.86.27.13.44.2.51.31.06.11.06.64-.18 1.32z" />
+                  </svg>
+                  <span>{copy.ctaWhatsapp}</span>
+                </a>
+              </div>
+            ) : null}
+          </div>
+
+          {/* Company Information Sidebar */}
           <aside className="space-y-6 border border-gold/30 bg-navy p-6 text-sm text-white sm:p-8">
             <h2 className="font-display text-xl font-semibold uppercase tracking-wide text-gold">
               {copy.page.companyInfoTitle}
@@ -177,45 +99,9 @@ export function ContactPage() {
                 ) : null}
               </div>
             ) : null}
-            {copy.whatsappNumber ? (
-              <div className="pt-2">
-                <a
-                  href={`https://wa.me/${copy.whatsappNumber}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex w-full items-center justify-center border border-white/25 bg-ocean px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gold hover:text-navy"
-                >
-                  {copy.ctaWhatsapp}
-                </a>
-              </div>
-            ) : null}
           </aside>
         </Container>
       </section>
     </>
-  )
-}
-
-function Field({
-  label,
-  value,
-  onChange,
-  type = 'text',
-}: {
-  label: string
-  value: string
-  onChange: (value: string) => void
-  type?: string
-}) {
-  return (
-    <label className="block text-xs font-semibold uppercase tracking-wider text-ink">
-      {label}
-      <input
-        type={type}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="mt-1.5 w-full border border-line bg-offwhite px-3.5 py-2.5 text-sm font-normal text-ink outline-none transition focus:border-gold focus:bg-white"
-      />
-    </label>
   )
 }

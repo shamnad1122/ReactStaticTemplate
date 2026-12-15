@@ -128,7 +128,7 @@ const english: SiteCopy = {
       'Browse frozen seafood products from Asian Marine Food Products Export Enterprises: shrimp and prawns, cuttlefish, squid, octopus, lobsters, crabs, and marine fish.',
     contactTitle: 'Contact Us',
     contactIntro:
-      'Send an inquiry about our frozen marine food products. This static form stays in the browser.',
+      'Connect with us directly on WhatsApp, phone, or email for inquiries about our frozen marine food products.',
     contactMetaDescription:
       'Contact Asian Marine Food Products Export Enterprises for inquiries about our frozen marine food products.',
     filterAll: 'All Products',

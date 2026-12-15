@@ -20,7 +20,7 @@ export function PageIntro({
         className="absolute inset-0 h-full w-full object-cover object-center opacity-85"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#0B1A2A]/90 via-[#0B1A2A]/65 to-[#0B1A2A]/45"
+        className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/65 to-navy/45"
         aria-hidden="true"
       />
       <Container className="relative py-14 sm:py-20">

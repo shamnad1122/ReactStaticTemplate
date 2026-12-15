@@ -101,11 +101,11 @@ export function AboutPreview() {
         className="absolute inset-0 h-full w-full object-cover object-center opacity-90"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-b from-[#0B1A2A] via-[#0B1A2A]/35 to-[#0B1A2A]"
+        className="absolute inset-0 bg-gradient-to-b from-navy via-navy/35 to-navy"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#0B1A2A]/75 via-[#0B1A2A]/30 to-transparent"
+        className="absolute inset-0 bg-gradient-to-r from-navy/75 via-navy/30 to-transparent"
         aria-hidden="true"
       />
       <Container className="relative grid items-center gap-12 lg:grid-cols-12">
@@ -135,13 +135,13 @@ export function AboutPreview() {
         </div>
 
         {/* Right: Capacity Highlights + Etched Tuna Illustration */}
-        <div className="flex flex-col items-center justify-center border border-gold/30 bg-[#0B1A2A]/45 p-8 text-center backdrop-blur-xs outline outline-1 outline-gold/15 -outline-offset-[8px] lg:col-span-5">
+        <div className="flex flex-col items-center justify-center border border-gold/30 bg-navy/45 p-8 text-center backdrop-blur-xs outline outline-1 outline-gold/15 -outline-offset-[8px] lg:col-span-5">
           <TunaLineArt className="h-28 w-64 opacity-85 sm:h-32 sm:w-72" />
           <ul className="mt-6 grid w-full gap-3 sm:grid-cols-3 lg:grid-cols-1">
             {copy.badges.map((badge) => (
               <li
                 key={badge}
-                className="border border-gold/30 bg-[#0B1A2A]/60 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold"
+                className="border border-gold/30 bg-navy/60 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold"
               >
                 {badge}
               </li>

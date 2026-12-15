@@ -4,23 +4,23 @@
   --font-sans: 'Inter', 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif;
   --font-display: 'Cormorant Garamond', 'Noto Sans Arabic', Georgia, serif;
 
-  /* Luxury Marine & Champagne Gold design system */
-  --color-navy: #0B1A2A;
-  --color-navy-light: #152638;
-  --color-gold: #C8A96A;
-  --color-gold-light: #DEC285;
-  --color-gold-dark: #A6884C;
+  /* Lighter Ocean Blue & Champagne Gold design system */
+  --color-navy: #12618A;
+  --color-navy-light: #1A75A3;
+  --color-gold: #DFC386;
+  --color-gold-light: #EDD7A4;
+  --color-gold-dark: #9A7B3E;
   --color-offwhite: #F6F7F8;
-  --color-ink: #1A2530;
+  --color-ink: #143A52;
   --color-muted: #5C6873;
   --color-line: #E2E5E8;
 
   /* Compatibility aliases */
-  --color-ocean: #152638;
-  --color-teal: #C8A96A;
+  --color-ocean: #1A75A3;
+  --color-teal: #DFC386;
   --color-aqua: #F3EAD6;
-  --color-sea: #152638;
-  --color-sea-deep: #0B1A2A;
+  --color-sea: #1A75A3;
+  --color-sea-deep: #12618A;
   --color-foam: #C8A96A;
   --color-body: #5C6873;
   --color-paper: #F6F7F8;
