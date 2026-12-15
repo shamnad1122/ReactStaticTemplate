@@ -3,7 +3,7 @@ import { useLocale } from '@/app/useLocale.ts'
 export function CompassEmblem({ className = 'h-12 w-20' }: { className?: string }) {
   return (
     <span
-      className={`inline-flex items-center justify-center overflow-hidden rounded-full bg-[#F5EFE2] px-2.5 py-1.5 shadow-md ring-1 ring-gold/60 ${className}`}
+      className={`inline-flex items-center justify-center overflow-hidden rounded-full bg-offwhite px-2.5 py-1.5 shadow-md ring-1 ring-gold/60 ${className}`}
     >
       <img
         src="/images/logo-sr.png"

@@ -13,77 +13,77 @@ function TunaLineArt({ className = '' }: { className?: string }) {
       {/* Main tuna body outline */}
       <path
         d="M52 78 C95 36, 175 28, 252 48 C288 57, 322 66, 344 74 C320 84, 286 96, 250 104 C172 120, 96 112, 52 78 Z"
-        stroke="#C8A96A"
+        stroke="#8DC4CF"
         strokeWidth="1.2"
         strokeLinejoin="round"
       />
       {/* Tail fin */}
       <path
         d="M56 78 L16 38 L34 78 L16 118 Z"
-        stroke="#C8A96A"
+        stroke="#8DC4CF"
         strokeWidth="1.2"
         strokeLinejoin="round"
       />
       {/* First & second dorsal fins */}
       <path
         d="M150 38 C164 14, 184 14, 204 37"
-        stroke="#C8A96A"
+        stroke="#8DC4CF"
         strokeWidth="1.1"
         strokeLinejoin="round"
       />
       <path
         d="M126 42 L134 26 L146 39"
-        stroke="#C8A96A"
+        stroke="#8DC4CF"
         strokeWidth="1"
         strokeLinejoin="round"
       />
       {/* Pectoral & pelvic fins */}
       <path
         d="M222 82 C196 98, 174 108, 152 104 C176 92, 198 84, 222 82 Z"
-        stroke="#C8A96A"
+        stroke="#8DC4CF"
         strokeWidth="1.1"
         strokeLinejoin="round"
       />
       <path
         d="M132 107 L122 124 L144 109"
-        stroke="#C8A96A"
+        stroke="#8DC4CF"
         strokeWidth="1"
         strokeLinejoin="round"
       />
       {/* Finlets */}
       <path
         d="M78 58 L84 52 L90 56 M96 52 L102 46 L108 50 M114 47 L120 41 L126 45"
-        stroke="#C8A96A"
+        stroke="#8DC4CF"
         strokeWidth="0.9"
       />
       <path
         d="M78 96 L84 103 L90 98 M96 101 L102 108 L108 104"
-        stroke="#C8A96A"
+        stroke="#8DC4CF"
         strokeWidth="0.9"
       />
       {/* Lateral line & gill */}
       <path
         d="M276 58 C264 70, 264 84, 276 94"
-        stroke="#C8A96A"
+        stroke="#8DC4CF"
         strokeWidth="1.1"
         strokeLinecap="round"
       />
       <path
         d="M262 63 C253 72, 253 82, 262 90"
-        stroke="#C8A96A"
+        stroke="#8DC4CF"
         strokeWidth="0.8"
         strokeLinecap="round"
       />
       <path
         d="M72 78 C135 66, 200 66, 260 72"
-        stroke="#C8A96A"
+        stroke="#8DC4CF"
         strokeWidth="0.8"
         strokeDasharray="3 3"
         opacity="0.7"
       />
       {/* Eye */}
-      <circle cx="305" cy="70" r="4.5" stroke="#C8A96A" strokeWidth="1.1" />
-      <circle cx="306" cy="70" r="1.5" fill="#C8A96A" />
+      <circle cx="305" cy="70" r="4.5" stroke="#8DC4CF" strokeWidth="1.1" />
+      <circle cx="306" cy="70" r="1.5" fill="#8DC4CF" />
     </svg>
   )
 }

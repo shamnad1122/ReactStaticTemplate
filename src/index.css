@@ -4,23 +4,23 @@
   --font-sans: 'Inter', 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif;
   --font-display: 'Cormorant Garamond', 'Noto Sans Arabic', Georgia, serif;
 
-  /* Lighter Ocean Blue & Champagne Gold design system */
-  --color-navy: #12618A;
-  --color-navy-light: #1A75A3;
-  --color-gold: #DFC386;
-  --color-gold-light: #EDD7A4;
-  --color-gold-dark: #9A7B3E;
-  --color-offwhite: #F6F7F8;
-  --color-ink: #143A52;
-  --color-muted: #5C6873;
-  --color-line: #E2E5E8;
+  /* Coastal Sea-Teal & Ice-Aqua design system */
+  --color-navy: #1A4E61;
+  --color-navy-light: #2B6D80;
+  --color-gold: #8DC4CF;
+  --color-gold-light: #B8DFE6;
+  --color-gold-dark: #2B6D80;
+  --color-offwhite: #F3F8F9;
+  --color-ink: #133E4F;
+  --color-muted: #4E6D78;
+  --color-line: #D2E3E8;
 
   /* Compatibility aliases */
-  --color-ocean: #1A75A3;
-  --color-teal: #DFC386;
-  --color-aqua: #F3EAD6;
-  --color-sea: #1A75A3;
-  --color-sea-deep: #12618A;
+  --color-ocean: #2B6D80;
+  --color-teal: #8DC4CF;
+  --color-aqua: #E3F1F4;
+  --color-sea: #2B6D80;
+  --color-sea-deep: #1A4E61;
   --color-foam: #C8A96A;
   --color-body: #5C6873;
   --color-paper: #F6F7F8;
