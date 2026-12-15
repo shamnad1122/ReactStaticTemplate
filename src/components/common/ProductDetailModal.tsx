@@ -31,9 +31,13 @@ export function ProductDetailModal({
     }
   }, [onClose])
 
-  const imageUrl =
-    typeof window !== 'undefined' ? `${window.location.origin}${product.image}` : product.image
-  const enquiryText = `Hello ${copy.brandName}, I would like to enquire about ${product.name} (${product.scientificName}).\nProduct image: ${imageUrl}`
+  const includesScientific = product.name
+    .toLowerCase()
+    .includes(product.scientificName.toLowerCase())
+  const productLabel = includesScientific
+    ? product.name
+    : `${product.name} (${product.scientificName})`
+  const enquiryText = `Hello Asian Marine, I would like to enquire about ${productLabel}.`
   const whatsappUrl = copy.whatsappNumber
     ? `https://wa.me/${copy.whatsappNumber}?text=${encodeURIComponent(enquiryText)}`
     : null
