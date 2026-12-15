@@ -18,10 +18,10 @@ export function WhyChooseUs() {
       >
         <path
           d="M52 78 C95 36, 175 28, 252 48 C288 57, 322 66, 344 74 C320 84, 286 96, 250 104 C172 120, 96 112, 52 78 Z"
-          stroke="#C8A96A"
+          stroke="#8DC4CF"
           strokeWidth="1.5"
         />
-        <path d="M56 78 L16 38 L34 78 L16 118 Z" stroke="#C8A96A" strokeWidth="1.5" />
+        <path d="M56 78 L16 38 L34 78 L16 118 Z" stroke="#8DC4CF" strokeWidth="1.5" />
       </svg>
       <svg
         viewBox="0 0 360 150"
@@ -31,10 +31,10 @@ export function WhyChooseUs() {
       >
         <path
           d="M52 78 C95 36, 175 28, 252 48 C288 57, 322 66, 344 74 C320 84, 286 96, 250 104 C172 120, 96 112, 52 78 Z"
-          stroke="#C8A96A"
+          stroke="#8DC4CF"
           strokeWidth="1.5"
         />
-        <path d="M56 78 L16 38 L34 78 L16 118 Z" stroke="#C8A96A" strokeWidth="1.5" />
+        <path d="M56 78 L16 38 L34 78 L16 118 Z" stroke="#8DC4CF" strokeWidth="1.5" />
       </svg>
 
       <Container className="relative">
